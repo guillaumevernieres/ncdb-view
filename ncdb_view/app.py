@@ -56,6 +56,13 @@ app = FastAPI()
 # db = Database("cp4.03-parqllel-3dvar.db")
 
 
+@app.get("/info")
+def info():
+    db = app.state.db
+    return {
+        "db_path": db.path
+    }
+
 @app.get("/datasets")
 def datasets():
     db = app.state.db
@@ -78,7 +85,9 @@ def datasets():
 def obsspaces(dataset_id: int):
     db = app.state.db
     ds = db.dataset(dataset_id)
-    return sorted(ds.list_obsspaces())
+    return sorted(
+        [o.name for o in ds.obsspaces()]
+    )
 
 
 @app.get("/variables/{dataset_id}/{obsspace}")
