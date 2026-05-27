@@ -10,6 +10,7 @@ dependencies = [
 
 [project.scripts]
 ncdb-view = "ncdb_view.cli:main"
+ncdb-create = "ncdb_view.create_database:main"
 
 [tool.setuptools.package-data]
 ncdb_view = ["static/**/*"]
